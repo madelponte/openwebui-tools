@@ -23,7 +23,7 @@ Fetch the transcript (subtitles/captions) of a YouTube video so your model can s
 1. In Open WebUI, go to **Workspace → Tools** and open **Create**.
 2. Create a tool and paste in the contents of `youtube_transcript.py`.
 3. Save. Open WebUI will auto-install the `youtube-transcript-api>=1.0.0` dependency from the frontmatter.
-4. Add it to a model under **Workspace → Models → Tools**, or enable it per-chat from the composer’s **Integrations** menu.
+4. Add it to a model under **Workspace → Models → Tools**, or enable it per chat from **Tools** in the message input’s **+** menu (the composer’s **Integrations** menu before 0.13.1).
 
 Native function calling is the default in Open WebUI 0.11. If a model has an explicit override, use **Native**, not Legacy.
 

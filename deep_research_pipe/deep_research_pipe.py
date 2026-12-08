@@ -1,7 +1,7 @@
 """
 title: Deep Research
 author: mdelponte
-version: 3.0.1
+version: 3.0.2
 license: MIT
 description: >
     A deep research pipe that takes a user query, generates a research plan,
@@ -92,6 +92,9 @@ _DONE_MARKER = "\n\n---DEEP-RESEARCH-COMPLETE---"
 SEARCH_TOOL = "search_web"
 FETCH_TOOL = "fetch_page"
 _REQUIRED_TOOLS = (SEARCH_TOOL, FETCH_TOOL)
+# Open WebUI 0.13.5+ replaces these characters with "_" in ``__tools__`` keys, so
+# a connection ID such as "my.server" or "tether:abc" is keyed "my_server_...".
+_REGISTRY_KEY_UNSAFE_RE = re.compile(r"[^a-zA-Z0-9_-]")
 
 # search_web rejects queries over 600 characters or 75 words; LLM-written
 # queries are trimmed to fit rather than failing the call.
@@ -142,10 +145,14 @@ def _tools_from_registry(
     """Find search_web + fetch_page callables in Open WebUI's ``__tools__``.
 
     MCP entries are keyed ``"<server id>_<tool name>"`` with ``type == "mcp"``
-    and an async ``callable(**kwargs)``. Returns ``(server_id, {tool: callable})``
-    for a server that exposes both tools (restricted to `server_id` when given),
-    or ``None``.
+    and an async ``callable(**kwargs)``; 0.13.5+ replaces characters outside
+    ``[a-zA-Z0-9_-]`` in the key with ``_``. Returns ``(server_id, {tool:
+    callable})`` for a server that exposes both tools (restricted to
+    `server_id`, raw or sanitized, when given), or ``None``.
     """
+    wanted = (
+        {server_id, _REGISTRY_KEY_UNSAFE_RE.sub("_", server_id)} if server_id else set()
+    )
     servers: Dict[str, Dict[str, Callable[..., Any]]] = {}
     for key, entry in (registry or {}).items():
         if not isinstance(entry, dict) or entry.get("type") != "mcp":
@@ -160,7 +167,7 @@ def _tools_from_registry(
     candidates = sorted(
         sid
         for sid, fns in servers.items()
-        if all(t in fns for t in _REQUIRED_TOOLS) and (not server_id or sid == server_id)
+        if all(t in fns for t in _REQUIRED_TOOLS) and (not wanted or sid in wanted)
     )
     if not candidates:
         return None
@@ -1983,7 +1990,8 @@ Guidelines:
         ``{idx, src, block}`` (block = the SOURCE-n text)."""
         source_cap = self.valves.REPORT_SOURCE_MAX_CHARS
         ctx_budget = self.valves.REPORT_CONTEXT_MAX_CHARS
-        now = datetime.utcnow()
+        # Naive UTC, matching _parse_date (datetime.utcnow is deprecated in 3.12).
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
 
         indexed: List[Dict] = []
         ref_lines: List[str] = []
@@ -2535,9 +2543,9 @@ You may reference the existing [n] citation numbers that appear in the sections.
                     if wanted
                     else "no enabled MCP tool server exposing both was found."
                 )
-                + " Add it under Admin Settings → Integrations → External Tool "
-                "Servers (type MCP, Streamable HTTP), or set MCP_SERVER_ID in "
-                "this function's valves."
+                + " Add it under Admin Settings → Integrations → Connectors "
+                "(External Tool Servers before 0.14; type MCP, Streamable "
+                "HTTP), or set MCP_SERVER_ID in this function's valves."
             )
 
         try:

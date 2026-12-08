@@ -28,7 +28,7 @@ Covers:
 2. In Open WebUI, go to **Workspace → Tools** and open **Create**.
 3. Create a tool and paste in the contents of `wolfram-alpha.py`.
 4. Save, then open the tool's valve settings and paste your AppID into `app_id`.
-5. Add it to a model under **Workspace → Models → Tools**, or enable it per-chat from the composer’s **Integrations** menu.
+5. Add it to a model under **Workspace → Models → Tools**, or enable it per chat from **Tools** in the message input’s **+** menu (the composer’s **Integrations** menu before 0.13.1).
 
 Native function calling is the default in Open WebUI 0.11. If a model has an explicit override, use **Native**, not Legacy.
 

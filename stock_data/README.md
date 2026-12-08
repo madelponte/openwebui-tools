@@ -24,7 +24,7 @@ A Workspace Tool that lets models query stock quotes, company fundamentals, fina
 2. Open **Create** and create or import a tool.
 3. Paste or upload `stock_data_tool.py`, then save it.
 4. Configure the tool valves.
-5. In **Workspace → Models**, edit a model and add **Stock Data** in its **Tools** section. You can also enable it per chat from the composer’s **Integrations** menu.
+5. In **Workspace → Models**, edit a model and add **Stock Data** in its **Tools** section. You can also enable it per chat from **Tools** in the message input’s **+** menu (the composer’s **Integrations** menu before 0.13.1).
 
 Native function calling is the default in Open WebUI 0.11. If the model has an override, use **Native**, not Legacy.
 

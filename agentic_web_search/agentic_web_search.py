@@ -2,7 +2,7 @@
 title: Agentic Web Search
 author: mdelponte
 author_url: https://github.com/mdelponte
-version: 1.2.0
+version: 1.2.1
 license: MIT
 required_open_webui_version: 0.11.0
 description: Lets the model decide when it needs to search the web, craft its own query, fetch pages, and use structured data. Uses a self-hosted SearXNG instance with optional FlareSolverr fallback for Cloudflare-protected pages. Includes Reddit JSON endpoint handling and PDF support.
@@ -1204,7 +1204,7 @@ class Tools:
         if not emitter or not self.valves.EMIT_CITATIONS:
             return
         try:
-            from datetime import datetime
+            from datetime import datetime, timezone
 
             await emitter(
                 {
@@ -1213,7 +1213,7 @@ class Tools:
                         "document": [content[:2000]],
                         "metadata": [
                             {
-                                "date_accessed": datetime.utcnow().isoformat(),
+                                "date_accessed": datetime.now(timezone.utc).isoformat(),
                                 "source": url,
                                 "name": title or url,
                                 "url": url,

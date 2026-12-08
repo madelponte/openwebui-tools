@@ -59,7 +59,7 @@ The tool's frontmatter declares `httpx`, `beautifulsoup4`, and `lxml` as require
 3. Paste the contents of `agentic_web_search.py`, or import the file directly.
 4. Click **Save**. Open WebUI will install the required packages at this point.
 5. Open the tool's settings (gear icon) and configure the **Valves**. Set `SEARXNG_URL`; set `FLARESOLVERR_URL` and `TIKA_URL` only when those optional services are available (leave FlareSolverr blank to disable it).
-6. Enable the tool for the models you want to use it with: go to **Workspace → Models**, edit your model, and toggle this tool on. Or enable it per-chat from the **Integrations** menu in the composer.
+6. Enable the tool for the models you want to use it with: go to **Workspace → Models**, edit your model, and toggle this tool on. Or enable it per chat from **Tools** in the message input’s **+** menu (the composer’s **Integrations** menu before 0.13.1).
 
 ### Recommended model settings
 
@@ -108,7 +108,7 @@ These keep the tool's responses from blowing out the model's context window.
 
 | Valve | Default | Description |
 |---|---|---|
-| `MAX_PAGE_CHARS` | `25000` | Maximum characters of page content returned by `fetch_page` before truncation. Roughly 6,000 tokens. |
+| `MAX_PAGE_CHARS` | `25000` | Maximum characters of page content returned by `fetch_page` before truncation. Roughly 6,000 tokens. Open WebUI 0.14+ also cuts any tool result at `TOOL_OUTPUT_MAX_CHARS` (100,000 by default), so keep this below that limit. |
 | `MAX_ENRICH_HEADINGS` | `25` | Max headings included per enriched search result. |
 | `MAX_SNIPPET_CHARS` | `400` | Max length of each result's SearXNG snippet. |
 

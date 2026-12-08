@@ -13,7 +13,7 @@ A safe arithmetic calculator for Open WebUI. It evaluates a restricted Python ex
 1. Go to **Workspace → Tools**.
 2. Open **Create** and create a tool.
 3. Paste the contents of `calculator.py`, then save it.
-4. Add it to a model under **Workspace → Models → Tools**, or enable it per-chat from the composer’s **Integrations** menu.
+4. Add it to a model under **Workspace → Models → Tools**, or enable it per chat from **Tools** in the message input’s **+** menu (the composer’s **Integrations** menu before 0.13.1).
 
 Native function calling is the default in Open WebUI 0.11. If a model has an explicit override, use **Native**, not Legacy.
 
